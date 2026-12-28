@@ -6,6 +6,23 @@ from 2.5.0 on (**Settings → About → Updates**); earlier versions are install
 
 The first lines under each version are what the app shows as "What's new", so keep them short.
 
+## 3.10.1 (December 2026)
+
+- Fixes a crash when opening the app after updating from an older version
+- Safer: other apps can no longer send your traffic somewhere else through Packet Guard
+- Tests are more honest: a page that gets cut off no longer counts as opened
+- "Use switches" stays on, and uses less mobile data while connected
+
+The rest, in more detail:
+
+- **Crash on opening.** A "Make one just for me" result saved by 3.0.1 to 3.8.1 could close the app every time it was opened.
+- **Strategies from other apps.** An app that starts Packet Guard with a strategy can now only use bypass options, or a line you have saved yourself. Shared links have the same stricter check. If you use an automation app with other options, save that line in Packet Guard first.
+- **Cut-off pages.** When a site didn't say how big its page was and the connection broke halfway, it still counted as opened. Some settings may score lower than before; run the Benchmark again to see. A very slow site can no longer hold up a test for many minutes.
+- **Your choice stays.** "Use switches" was undone the next time the app opened on a network with a remembered setting. A strategy started from a home-screen shortcut is now remembered for the network too.
+- **Site lists.** If the saved lists can't be read, adding a list now shows an error instead of replacing them all.
+- **Less data.** The live check on Connect reads at most 64 KB per site and pauses while the app isn't on screen.
+- **Diagnostic report.** The line about storage access is gone: the app never asks for it.
+
 ## 3.10.0 (November 2026)
 
 - Benchmark: the answer and its button come first, and the setup folds away once you have results
