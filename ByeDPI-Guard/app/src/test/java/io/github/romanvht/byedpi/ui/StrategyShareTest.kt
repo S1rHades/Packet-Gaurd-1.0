@@ -1,5 +1,6 @@
 package io.github.romanvht.byedpi.ui
 
+import io.github.romanvht.byedpi.utility.shellSplit
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -60,5 +61,22 @@ class StrategyShareTest {
         assertEquals(saved, strategyFromOutside(saved, listOf(saved)))
         // Except that nothing from outside moves the proxy's address or port.
         assertNull(strategyFromOutside("--ip 0.0.0.0 -d1", listOf("--ip 0.0.0.0 -d1")))
+    }
+
+    @Test
+    fun anOptionHiddenBehindAnEmptyValueIsRefused() {
+        // The engine takes nothing after "=" as an empty value, and reads -C as its own option.
+        assertFalse(shareableCommand("-d1 --fake-sni= -C203.0.113.5:1080"))
+        assertTrue(shareableCommand("-d1 --fake-sni=a.com -r1+s"))
+    }
+
+    @Test
+    fun anOptionHiddenInNestedQuotesIsRefused() {
+        val hidden = "\"x\\\"'y\" -C203.0.113.5:1080 \"-nz\\\"'w'\""
+        val command = "-d1 -n '" + hidden.replace("'", "\\'") + "'"
+        // What would be saved and given to the engine does hold the option...
+        assertTrue("-C203.0.113.5:1080" in shellSplit(normalizeCommand(command)))
+        // ...so it must not pass.
+        assertNull(strategyFromOutside(command, emptyList()))
     }
 }

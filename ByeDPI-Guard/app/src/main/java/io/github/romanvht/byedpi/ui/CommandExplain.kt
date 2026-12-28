@@ -85,6 +85,16 @@ fun parsePos(raw: String): CmdPos? {
 }
 
 /**
+ * An option as the engine reads it: its name and the value written with it, or null when the
+ * value is the next argument. `--name=` has an empty value; it does not take the next one.
+ */
+private fun nameAndValue(token: String): Pair<String, String?> = when {
+    !token.startsWith("--") -> token.take(2) to token.drop(2).ifEmpty { null }
+    '=' in token -> token.substringBefore('=') to token.substringAfter('=')
+    else -> token to null
+}
+
+/**
  * Splits a ciadpi command line into the options worth explaining, in order. Unknown options
  * and plumbing (addresses, buffers) are left out, so an empty list means "nothing to explain".
  */
@@ -95,10 +105,7 @@ fun explainCommand(command: String): List<CmdPart> {
     while (i < tokens.size) {
         val tok = tokens[i++]
         if (!tok.startsWith("-") || tok == "-") continue
-        val (name, attached) = when {
-            tok.startsWith("--") -> tok.substringBefore('=') to tok.substringAfter('=', "").ifEmpty { null }
-            else -> tok.take(2) to tok.drop(2).ifEmpty { null }
-        }
+        val (name, attached) = nameAndValue(tok)
         val opt = OPTIONS[name] ?: continue
         var value = ""
         var text = tok
@@ -130,16 +137,16 @@ private val INLINE_ONLY = setOf("-H", "--hosts", "-l", "--fake-data")
  */
 fun shareableCommand(command: String): Boolean {
     if (command.isBlank() || command.length > 2000) return false
-    val tokens = runCatching { shellSplit(normalizeCommand(command)) }.getOrNull() ?: return false
+    // Check exactly what gets saved: with nested quotes, tidying it again could split it differently.
+    val clean = normalizeCommand(command)
+    if (normalizeCommand(clean) != clean) return false
+    val tokens = shellSplit(clean)
     var i = 0
     var techniques = 0
     while (i < tokens.size) {
         val tok = tokens[i++]
         if (!tok.startsWith("-") || tok == "-") return false // a stray value
-        val (name, attached) = when {
-            tok.startsWith("--") -> tok.substringBefore('=') to tok.substringAfter('=', "").ifEmpty { null }
-            else -> tok.take(2) to tok.drop(2).ifEmpty { null }
-        }
+        val (name, attached) = nameAndValue(tok)
         val opt = OPTIONS[name] ?: return false
         if (opt.technique == null && name !in SHAREABLE_PLUMBING) return false
         if (opt.technique in POSITIONED) techniques++

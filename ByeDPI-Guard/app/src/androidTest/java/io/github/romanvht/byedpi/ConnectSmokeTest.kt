@@ -2,13 +2,13 @@ package io.github.romanvht.byedpi
 
 import android.Manifest
 import android.os.Build
-import androidx.preference.PreferenceManager
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.Until
+import io.github.romanvht.byedpi.utility.getPreferences
 import io.github.romanvht.byedpi.ui.ModernActivity
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -57,7 +57,7 @@ class ConnectSmokeTest {
     @Test
     fun shieldConnectsAndDisconnects() {
         // No first-run guide, permission prompts or update check in the way.
-        PreferenceManager.getDefaultSharedPreferences(ctx).edit()
+        ctx.getPreferences().edit()
             .putBoolean("pg_first_run_done", true)
             .putBoolean("battery_optimization_requested", true)
             .putBoolean("updates_auto_check", false)
