@@ -236,28 +236,20 @@
     <string name="pg_domains_or_links">Tên miền hoặc liên kết</string>
     <string name="pg_list_help">Dán liên kết hoặc tên miền, mỗi dòng một mục hoặc cách nhau bằng dấu phẩy. Chỉ giữ lại tên miền.</string>
     <string name="pg_import_file">Nhập từ tệp</string>
-    <string name="pg_dash_metric_latency">Độ trễ</string>
-    <string name="pg_dash_metric_reach">Phạm vi</string>
-    <string name="pg_dash_metric_success">Thành công</string>
     <string name="pg_bench_simple_title">Tìm cài đặt tốt nhất</string>
     <string name="pg_bench_simple_subtitle">Packet Guard thử nhiều cấu hình khác nhau và chọn cấu hình mở các trang của bạn tốt nhất.</string>
     <string name="pg_step1_hint">Chạm vào một ô để bật hoặc tắt.</string>
     <string name="pg_step1_empty">Chưa có danh sách trang nào. Bạn có thể thêm trong Tùy chọn nâng cao.</string>
     <string name="pg_step2_pause">Bảo vệ sẽ tạm dừng trong lúc kiểm tra. Hãy bật lại khi xong.</string>
-    <string name="pg_step2_keep_open">Hãy để ứng dụng mở cho đến khi kiểm tra xong.</string>
     <string name="pg_step2_start">Bắt đầu kiểm tra</string>
     <string name="pg_step2_trying">Đang thử cấu hình %1$d / %2$d</string>
-    <string name="pg_step3_idle">Kết quả sẽ hiện ở đây sau khi kiểm tra.</string>
     <string name="pg_step3_best_so_far">Tốt nhất hiện tại</string>
-    <string name="pg_step3_best">Cấu hình tốt nhất</string>
     <string name="pg_step3_none_title">Lần này không có gì hoạt động</string>
     <string name="pg_step3_none_help">Không hồ sơ có sẵn nào mở được các trang của bạn. Packet Guard có thể tạo một dòng lệnh riêng cho kết nối của bạn.</string>
-    <string name="pg_step3_opens">Mở được %1$d / %2$d trang</string>
     <string name="pg_step3_speed">Tốc độ: %1$s</string>
     <string name="pg_speed_fast">Nhanh</string>
     <string name="pg_speed_ok">Vừa</string>
     <string name="pg_speed_slow">Chậm</string>
-    <string name="pg_step3_use">Dùng cấu hình này</string>
     <string name="pg_step3_in_use">Đang dùng</string>
     <string name="pg_step3_wait">Chờ kiểm tra xong</string>
     <string name="pg_adv_title">Tùy chọn nâng cao</string>
@@ -272,7 +264,6 @@
     <string name="pg_gen_round">Vòng %1$d / %2$d</string>
     <string name="pg_gen_verifying">Đang kiểm tra lại các lựa chọn tốt nhất…</string>
     <string name="pg_gen_failed">Quá trình tìm kiếm đã dừng trước khi xong. Vui lòng thử lại.</string>
-    <string name="pg_gen_best_so_far_opens">Tốt nhất hiện tại mở được %1$d / %2$d trang bị chặn</string>
     <string name="pg_gen_idle">Dòng lệnh của bạn sẽ hiện ở đây sau khi tìm xong.</string>
     <string name="pg_gen_nothing_blocked">Tin vui: hiện không trang nào của bạn bị chặn, nên không cần vượt chặn.</string>
     <string name="pg_gen_none_help">Không dòng lệnh nào mở được các trang bị chặn. Tìm lâu hơn đôi khi sẽ thấy. Nếu không, nhà mạng có thể chặn các trang này theo địa chỉ, và Packet Guard không vượt qua được.</string>
@@ -457,7 +448,6 @@
     <string name="pg_import_invalid">Đây không phải thiết lập Packet Guard, hoặc nó có tùy chọn mà thiết lập được chia sẻ không được thay đổi.</string>
     <string name="pg_import_paste">Thêm thiết lập được chia sẻ</string>
     <string name="pg_import_paste_label">Liên kết hoặc tin nhắn</string>
-    <string name="pg_gen_opens_blocked">Gồm %1$d trong %2$d trang bị chặn khi không vượt chặn</string>
     <string name="pg_gen_compare_title">So sánh trên tất cả các trang của bạn</string>
     <string name="pg_gen_compare_help">Được thử cùng nhau trong một lần chạy trên cùng các trang, nên điểm có thể so sánh trực tiếp. Xếp theo điểm.</string>
     <string name="pg_src_new">Mới</string>
@@ -545,9 +535,6 @@
     </plurals>
     <plurals name="pg_gen_tried">
         <item quantity="other">Đã thử %d</item>
-    </plurals>
-    <plurals name="pg_gen_finished">
-        <item quantity="other">Xong · đã thử %d dòng lệnh</item>
     </plurals>
     <plurals name="pg_time_left">
         <item quantity="other">Còn khoảng %d phút</item>

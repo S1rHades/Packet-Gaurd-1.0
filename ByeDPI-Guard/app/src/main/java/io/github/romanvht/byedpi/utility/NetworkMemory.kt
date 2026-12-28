@@ -73,6 +73,13 @@ object NetworkMemory {
     /** The strategy last used on network [key], if any. */
     fun saved(ctx: Context, key: String?): String? = key?.let { all(ctx)[it]?.command }
 
+    /**
+     * The [saved] strategy to switch to on arriving at a network, or null to leave things as they
+     * are: it's already in use, or the person uses the switches instead of a command line.
+     */
+    internal fun switchTo(cmdEnabled: Boolean, current: String, saved: String?): String? =
+        saved?.takeIf { cmdEnabled && current.trim() != it.trim() }
+
     /** Remembers [command] for the network the phone is on now. */
     fun remember(ctx: Context, command: String, key: String? = currentKey(ctx)) {
         key ?: return

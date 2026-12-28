@@ -236,28 +236,20 @@
     <string name="pg_domains_or_links">Домендер немесе сілтемелер</string>
     <string name="pg_list_help">Сілтемелерді немесе домендерді қойыңыз: әр жолға біреуден немесе үтір арқылы. Тек домен сақталады.</string>
     <string name="pg_import_file">Файлдан импорттау</string>
-    <string name="pg_dash_metric_latency">Кідіріс</string>
-    <string name="pg_dash_metric_reach">Қамту</string>
-    <string name="pg_dash_metric_success">Сәттілік</string>
     <string name="pg_bench_simple_title">Ең жақсы баптауды табу</string>
     <string name="pg_bench_simple_subtitle">Packet Guard әртүрлі профильдерді байқап, сайттарыңызды ең жақсы ашатынын таңдайды.</string>
     <string name="pg_step1_hint">Қосу не өшіру үшін тақтайшаны түртіңіз.</string>
     <string name="pg_step1_empty">Әзірге сайт тізімі жоқ. Оны «Қосымша параметрлер» бөлімінде қосуға болады.</string>
     <string name="pg_step2_pause">Тексеру кезінде қорғаныс тоқтатылады. Аяқталғанда оны қайта қосыңыз.</string>
-    <string name="pg_step2_keep_open">Тексеру аяқталғанша қолданбаны жаппаңыз.</string>
     <string name="pg_step2_start">Тексеруді бастау</string>
     <string name="pg_step2_trying">%2$d профильдің %1$d-сі тексерілуде</string>
-    <string name="pg_step3_idle">Тексеруден кейін жауап осында шығады.</string>
     <string name="pg_step3_best_so_far">Әзірге ең жақсысы</string>
-    <string name="pg_step3_best">Ең жақсы профиль</string>
     <string name="pg_step3_none_title">Бұл жолы ештеңе шықпады</string>
     <string name="pg_step3_none_help">Дайын профильдердің ешқайсысы сайттарыңызды ашпады. Packet Guard оның орнына сіздің қосылымыңызға арнап командалық жол жасай алады.</string>
-    <string name="pg_step3_opens">%2$d сайттың %1$d-ін ашады</string>
     <string name="pg_step3_speed">Жылдамдық: %1$s</string>
     <string name="pg_speed_fast">жылдам</string>
     <string name="pg_speed_ok">орташа</string>
     <string name="pg_speed_slow">баяу</string>
-    <string name="pg_step3_use">Осы профильді пайдалану</string>
     <string name="pg_step3_in_use">Пайдаланылуда</string>
     <string name="pg_step3_wait">Тексерудің аяқталуын күтіңіз</string>
     <string name="pg_adv_title">Қосымша параметрлер</string>
@@ -272,7 +264,6 @@
     <string name="pg_gen_round">%2$d раундтың %1$d-сі</string>
     <string name="pg_gen_verifying">Ең жақсылары қайта тексерілуде…</string>
     <string name="pg_gen_failed">Іздеу аяқталмай тоқтады. Қайталап көріңіз.</string>
-    <string name="pg_gen_best_so_far_opens">Әзірге ең жақсысы %2$d бұғатталған сайттың %1$d-ін ашады</string>
     <string name="pg_gen_idle">Іздеуден кейін командалық жолыңыз осында шығады.</string>
     <string name="pg_gen_nothing_blocked">Жақсы жаңалық: қазір сайттарыңыздың ешқайсысы бұғатталмаған, айналып өту қажет емес.</string>
     <string name="pg_gen_none_help">Командалық жолдардың ешқайсысы бұғатталған сайттарды ашпады. Ұзағырақ іздеу кейде табады. Таппаса, провайдер бұл сайттарды мекенжай бойынша бұғаттауы мүмкін, оны Packet Guard айналып өте алмайды.</string>
@@ -457,7 +448,6 @@
     <string name="pg_import_invalid">Бұл Packet Guard баптауы емес немесе онда бөлісілген баптау өзгерте алмайтын параметрлер бар.</string>
     <string name="pg_import_paste">Бөлісілген баптауды қосу</string>
     <string name="pg_import_paste_label">Сілтеме немесе хабар</string>
-    <string name="pg_gen_opens_blocked">Оның ішінде айналып өтусіз бұғатталған %2$d сайттың %1$d-і</string>
     <string name="pg_gen_compare_title">Барлық сайттарыңызда салыстыру</string>
     <string name="pg_gen_compare_help">Бір іске қосуда, бірдей сайттарда бірге тексерілді, сондықтан ұпайларды тікелей салыстыруға болады. Ұпай бойынша реттелген.</string>
     <string name="pg_src_new">Жаңа</string>
@@ -551,10 +541,6 @@
     <plurals name="pg_gen_tried">
         <item quantity="one">%d тексерілді</item>
         <item quantity="other">%d тексерілді</item>
-    </plurals>
-    <plurals name="pg_gen_finished">
-        <item quantity="one">Дайын · %d командалық жол тексерілді</item>
-        <item quantity="other">Дайын · %d командалық жол тексерілді</item>
     </plurals>
     <plurals name="pg_time_left">
         <item quantity="one">Шамамен %d минут қалды</item>

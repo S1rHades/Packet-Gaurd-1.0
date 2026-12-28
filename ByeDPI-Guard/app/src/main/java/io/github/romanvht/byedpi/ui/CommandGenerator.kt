@@ -88,6 +88,20 @@ data class GenResult(
     val nothingBlocked: Boolean get() = blocked == 0
 }
 
+/**
+ * A result saved by this or an older version, or null when it can't be used. Gson skips Kotlin's
+ * defaults and null checks, and results saved by 3.0.0 and older used field names R8 had renamed:
+ * drops anything that didn't read back as a real result.
+ */
+@Suppress("SENSELESS_COMPARISON")
+internal fun readGenResult(json: String): GenResult? =
+    runCatching { Gson().fromJson(json, GenResult::class.java) }.getOrNull()
+        ?.takeIf { it.tested > 0 && it.totalSites > 0 }
+        ?.let { r ->
+            fun usable(lines: List<GenAlternative>?) = lines.orEmpty().filter { it != null && it.command != null }
+            r.copy(alternatives = usable(r.alternatives), compared = usable(r.compared))
+        }
+
 data class GenState(
     val running: Boolean = false,
     val stopping: Boolean = false,
@@ -129,24 +143,12 @@ object CommandGenerator {
     fun load(ctx: Context) {
         if (isRunning || mutable.value.result != null) return
         val json = ctx.getPreferences().getString(PREF_RESULT, null) ?: return
-        // Gson skips Kotlin's defaults and null checks, and results saved by 3.0.0 and older
-        // used field names R8 had renamed: drop anything that didn't read back as a real result.
-        @Suppress("SENSELESS_COMPARISON", "USELESS_ELVIS")
-        val saved = runCatching { gson.fromJson(json, GenResult::class.java) }.getOrNull()
-            ?.takeIf { it.tested > 0 && it.totalSites > 0 }
-            ?.let { r -> r.copy(alternatives = (r.alternatives ?: emptyList()).filter { it != null && it.command != null }) }
+        val saved = readGenResult(json)
         if (saved == null) {
             ctx.getPreferences().edit { remove(PREF_RESULT) }
             return
         }
         mutable.value = GenState(phase = GenPhase.Done, result = saved)
-    }
-
-    /** Forgets the last result, e.g. when a regular benchmark starts. */
-    fun clear(ctx: Context) {
-        if (isRunning) return
-        ctx.getPreferences().edit { remove(PREF_RESULT) }
-        mutable.value = GenState()
     }
 
     fun start(ctx: Context, plan: SearchPlan) {

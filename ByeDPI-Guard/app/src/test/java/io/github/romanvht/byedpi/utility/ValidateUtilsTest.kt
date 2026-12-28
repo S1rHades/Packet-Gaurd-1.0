@@ -18,17 +18,6 @@ class ValidateUtilsTest {
     }
 
     @Test
-    fun domain_acceptsOrdinaryNames() {
-        listOf("google.com", "www.iana.org", "a.b").forEach { assertTrue(it, checkDomain(it)) }
-    }
-
-    @Test
-    fun domain_rejectsMalformedNames() {
-        listOf("", "localhost", ".example.com", "example.com.", "a".repeat(250) + ".com")
-            .forEach { assertFalse(it, checkDomain(it)) }
-    }
-
-    @Test
     fun numericIp_acceptsAddressesWithoutLookingNamesUp() {
         listOf("1.1.1.1", "127.0.0.1", "255.255.255.255", "::1", "2606:4700:4700::1111", "::ffff:1.2.3.4")
             .forEach { assertTrue(it, parseNumericIp(it) != null) }

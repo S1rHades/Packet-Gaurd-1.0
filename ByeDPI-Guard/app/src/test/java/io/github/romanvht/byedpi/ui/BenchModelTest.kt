@@ -37,52 +37,6 @@ class BenchModelTest {
         assertNull(strategy("-s1", site("a", 0), site("b", 0)).avgLatencyMs())
     }
 
-    // ---- rankStrategies / winnerOf -------------------------------------------------------
-
-    @Test
-    fun rank_ordersBySuccessesThenLatency() {
-        val slowButBest = strategy("best", site("a", 1, latency = 900), site("b", 1, latency = 900))
-        val fast = strategy("fast", site("a", 1, latency = 50), site("b", 0))
-        val faster = strategy("faster", site("a", 1, latency = 10), site("b", 0))
-
-        val ranked = rankStrategies(listOf(fast, slowButBest, faster), names)
-
-        assertEquals(listOf("best", "faster", "fast"), ranked.map { it.result.command })
-        assertEquals(listOf(1, 2, 3), ranked.map { it.rank })
-        assertEquals("name:best", ranked.first().name)
-        assertEquals(900L, ranked.first().avgLatencyMs)
-    }
-
-    @Test
-    fun rank_putsProfilesWithoutLatencyLastAmongEqualSuccesses() {
-        val noLatency = strategy("none", site("a", 1, latency = null))
-        val withLatency = strategy("some", site("a", 1, latency = 400))
-        assertEquals(
-            listOf("some", "none"),
-            rankStrategies(listOf(noLatency, withLatency), names).map { it.result.command }
-        )
-    }
-
-    @Test
-    fun rank_skipsProfilesStillRunning() {
-        val done = strategy("done", site("a", 1, latency = 10))
-        val running = strategy("running", site("a", 1, latency = 1), completed = false)
-        assertEquals(listOf("done"), rankStrategies(listOf(done, running), names).map { it.result.command })
-    }
-
-    @Test
-    fun winner_isTopRankedProfileThatReachedSomething() {
-        val ranked = rankStrategies(listOf(strategy("x", site("a", 0)), strategy("y", site("a", 1, latency = 5))), names)
-        assertEquals("y", winnerOf(ranked)?.result?.command)
-    }
-
-    @Test
-    fun winner_isNullWhenEveryProfileFailed() {
-        val ranked = rankStrategies(listOf(strategy("x", site("a", 0)), strategy("y", site("a", 0))), names)
-        assertNull(winnerOf(ranked))
-        assertNull(winnerOf(emptyList()))
-    }
-
     // ---- bestPerDomain -------------------------------------------------------------------
 
     @Test

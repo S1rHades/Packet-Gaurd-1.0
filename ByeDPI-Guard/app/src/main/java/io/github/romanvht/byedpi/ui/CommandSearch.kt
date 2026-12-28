@@ -254,9 +254,6 @@ val SEEDS: List<Recipe> = listOf(
 
 private val SEED_COMMANDS: Set<String> by lazy { SEEDS.map { it.command }.toSet() }
 
-/** True for a command line the search built itself, rather than one of its probes. */
-fun isGenerated(command: String): Boolean = command !in SEED_COMMANDS
-
 /**
  * Score: sites opened dominates, then success rate, then speed; each extra technique costs a
  * little so a simpler command line wins a tie.
@@ -715,17 +712,6 @@ class CommandSearch(val plan: SearchPlan, private val rnd: Random = Random.Defau
 /** Sites that failed with no bypass at all: the only ones worth searching for. */
 fun blockedSites(baseline: StrategyResult?): List<String> =
     baseline?.siteResults?.filter { it.successCount <= 0 }?.map { it.site }.orEmpty()
-
-/** Kept for callers that list a recipe's simple variations; now drawn by [mutate]. */
-fun neighbours(r: Recipe, count: Int = 12, rnd: Random = Random(r.command.hashCode())): List<Recipe> {
-    val out = LinkedHashMap<String, Recipe>()
-    var tries = 0
-    while (out.size < count && tries++ < count * 20) {
-        val m = mutate(r, rnd)
-        if (m.command != r.command && m.command !in out) out[m.command] = m
-    }
-    return out.values.toList()
-}
 
 private val POS_TEXT = Regex("""^(-?\d+)(?::\d+(?::\d+)?)?(?:\+([a-z]+))?$""")
 

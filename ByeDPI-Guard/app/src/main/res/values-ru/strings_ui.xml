@@ -236,28 +236,20 @@
     <string name="pg_domains_or_links">Домены или ссылки</string>
     <string name="pg_list_help">Вставьте ссылки или домены: по одному в строке или через запятую. Сохраняется только домен.</string>
     <string name="pg_import_file">Импорт из файла</string>
-    <string name="pg_dash_metric_latency">Задержка</string>
-    <string name="pg_dash_metric_reach">Охват</string>
-    <string name="pg_dash_metric_success">Успешность</string>
     <string name="pg_bench_simple_title">Подобрать лучшую настройку</string>
     <string name="pg_bench_simple_subtitle">Packet Guard пробует разные профили и выбирает тот, что лучше всего открывает ваши сайты.</string>
     <string name="pg_step1_hint">Нажмите на плитку, чтобы включить или выключить её.</string>
     <string name="pg_step1_empty">Списков сайтов пока нет. Их можно добавить в «Дополнительно».</string>
     <string name="pg_step2_pause">На время проверки защита приостанавливается. Включите её снова, когда проверка закончится.</string>
-    <string name="pg_step2_keep_open">Не закрывайте приложение, пока идёт проверка.</string>
     <string name="pg_step2_start">Начать проверку</string>
     <string name="pg_step2_trying">Проверяю профиль %1$d из %2$d</string>
-    <string name="pg_step3_idle">Здесь появится ответ после проверки.</string>
     <string name="pg_step3_best_so_far">Лучший на данный момент</string>
-    <string name="pg_step3_best">Лучший профиль</string>
     <string name="pg_step3_none_title">В этот раз ничего не сработало</string>
     <string name="pg_step3_none_help">Ни один готовый профиль не открыл ваши сайты. Packet Guard может подобрать командную строку специально для вашего подключения.</string>
-    <string name="pg_step3_opens">Открывает %1$d из %2$d сайтов</string>
     <string name="pg_step3_speed">Скорость: %1$s</string>
     <string name="pg_speed_fast">быстро</string>
     <string name="pg_speed_ok">нормально</string>
     <string name="pg_speed_slow">медленно</string>
-    <string name="pg_step3_use">Использовать этот профиль</string>
     <string name="pg_step3_in_use">Используется</string>
     <string name="pg_step3_wait">Дождитесь конца проверки</string>
     <string name="pg_adv_title">Дополнительно</string>
@@ -272,7 +264,6 @@
     <string name="pg_gen_round">Раунд %1$d из %2$d</string>
     <string name="pg_gen_verifying">Перепроверяю лучшие варианты…</string>
     <string name="pg_gen_failed">Поиск остановился, не закончив. Попробуйте ещё раз.</string>
-    <string name="pg_gen_best_so_far_opens">Лучший вариант открывает %1$d из %2$d заблокированных сайтов</string>
     <string name="pg_gen_idle">Здесь появится ваша командная строка после поиска.</string>
     <string name="pg_gen_nothing_blocked">Хорошие новости: сейчас ни один из ваших сайтов не заблокирован, обход им не нужен.</string>
     <string name="pg_gen_none_help">Ни одна командная строка не открыла заблокированные сайты. Более долгий поиск иногда находит подходящую. Если нет — возможно, провайдер блокирует эти сайты по адресу, и Packet Guard это не обойти.</string>
@@ -457,7 +448,6 @@
     <string name="pg_import_invalid">Это не настройка Packet Guard, или в ней есть параметры, которые нельзя менять через общую настройку.</string>
     <string name="pg_import_paste">Добавить общую настройку</string>
     <string name="pg_import_paste_label">Ссылка или сообщение</string>
-    <string name="pg_gen_opens_blocked">Из них %1$d из %2$d, заблокированных без обхода</string>
     <string name="pg_gen_compare_title">Сравнение на всех ваших сайтах</string>
     <string name="pg_gen_compare_help">Проверены вместе, за один запуск и на одних и тех же сайтах, поэтому оценки можно сравнивать напрямую. По убыванию оценки.</string>
     <string name="pg_src_new">Новая</string>
@@ -563,12 +553,6 @@
         <item quantity="few">Проверено %d</item>
         <item quantity="many">Проверено %d</item>
         <item quantity="other">Проверено %d</item>
-    </plurals>
-    <plurals name="pg_gen_finished">
-        <item quantity="one">Готово · проверена %d командная строка</item>
-        <item quantity="few">Готово · проверено %d командные строки</item>
-        <item quantity="many">Готово · проверено %d командных строк</item>
-        <item quantity="other">Готово · проверено %d командной строки</item>
     </plurals>
     <plurals name="pg_time_left">
         <item quantity="one">Осталось около %d минуты</item>

@@ -29,7 +29,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -48,17 +47,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.HourglassTop
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material.icons.filled.SentimentDissatisfied
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Tune
@@ -69,7 +64,6 @@ import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -256,12 +250,7 @@ fun BenchmarkScreen(
             } else if (anyDone) {
                 item(key = "results") {
                     AppCard(Modifier.animateItem().staggeredEnter(1), contentPadding = PaddingValues(20.dp)) {
-                        ResultPanel(
-                            winner = null,
-                            finished = true,
-                            running = false,
-                            applied = false,
-                            onApply = {},
+                        NothingOpenedPanel(
                             onTryGenerator = {
                                 vm.selectPlan(SearchPlan.Thorough)
                                 vm.startGenerator()
@@ -639,101 +628,19 @@ internal fun ProgressBar(fraction: Float, modifier: Modifier = Modifier) {
     }
 }
 
-/** Step 3: the one answer most people need, in plain words. */
+/** After a test in which nothing worked: says so, and ends on a next step, not on a zero. */
 @Composable
-private fun ResultPanel(
-    winner: RankedStrategy?,
-    finished: Boolean,
-    running: Boolean,
-    applied: Boolean,
-    onApply: (RankedStrategy) -> Unit,
-    onTryGenerator: () -> Unit
-) {
-    val state = when {
-        winner != null -> 2
-        finished -> 1
-        else -> 0
-    }
-    AnimatedContent(
-        targetState = state,
-        transitionSpec = {
-            (fadeIn(tween(Motion.SLOW)) + scaleIn(tween(Motion.SLOW), initialScale = 0.96f)) togetherWith fadeOut(tween(Motion.FAST))
-        },
-        label = "resultState"
-    ) { st ->
-        when (st) {
-            0 -> BigNote(Icons.Filled.EmojiEvents, Palette.TextSecondary, stringResource(R.string.pg_step3_idle))
-            1 -> Column {
-                BigNote(Icons.Filled.SentimentDissatisfied, Palette.Error, stringResource(R.string.pg_step3_none_title), bold = true)
-                BigHint(stringResource(R.string.pg_step3_none_help), Modifier.padding(top = 8.dp))
-                // End on a next step, not on a zero.
-                PrimaryButton(
-                    text = stringResource(R.string.pg_try_generator),
-                    icon = Icons.Filled.AutoAwesome,
-                    onClick = onTryGenerator,
-                    modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
-                    height = 60
-                )
-            }
-            else -> {
-                val w = winner ?: return@AnimatedContent
-                Column {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(
-                            Modifier.size(52.dp).clip(RoundedCornerShape(16.dp)).background(Palette.Glow.copy(alpha = 0.20f)),
-                            contentAlignment = Alignment.Center
-                        ) { Icon(Icons.Filled.EmojiEvents, null, tint = Palette.Sky, modifier = Modifier.size(30.dp)) }
-                        Spacer(Modifier.width(14.dp))
-                        Column(Modifier.weight(1f)) {
-                            Text(
-                                stringResource(if (running) R.string.pg_step3_best_so_far else R.string.pg_step3_best),
-                                color = Palette.TextSecondary, fontSize = 14.sp
-                            )
-                            AnimatedContent(
-                                targetState = w.name,
-                                transitionSpec = { fadeIn(tween(Motion.MEDIUM)) togetherWith fadeOut(tween(Motion.FAST)) },
-                                label = "winnerName"
-                            ) { Text(it, fontSize = 22.sp, fontWeight = FontWeight.Bold, lineHeight = 27.sp) }
-                        }
-                    }
-                    val sites = w.result.siteResults.size
-                    val opened = w.result.siteResults.count { it.successCount > 0 }
-                    Fact(
-                        Icons.Filled.CheckCircle,
-                        scoreColor(percentOf(opened, sites)),
-                        stringResource(R.string.pg_step3_opens, opened, sites),
-                        Modifier.padding(top = 16.dp)
-                    )
-                    w.avgLatencyMs?.let { ms ->
-                        val speed = Speed.of(ms)
-                        Fact(
-                            Icons.Filled.Bolt,
-                            when (speed) {
-                                Speed.Fast -> Palette.Success
-                                Speed.Ok -> Palette.Warning
-                                Speed.Slow -> Palette.Error
-                            },
-                            stringResource(R.string.pg_step3_speed, stringResource(speed.label)) + "  ·  " +
-                                stringResource(R.string.pg_ms, ms),
-                            Modifier.padding(top = 8.dp)
-                        )
-                    }
-                    if (!running) CommandExplainer(w.result.command, Modifier.padding(top = 12.dp), max = 3)
-                    PrimaryButton(
-                        text = when {
-                            applied -> stringResource(R.string.pg_step3_in_use)
-                            running -> stringResource(R.string.pg_step3_wait)
-                            else -> stringResource(R.string.pg_step3_use)
-                        },
-                        icon = if (applied) Icons.Filled.Check else null,
-                        onClick = { onApply(w) },
-                        enabled = !running && !applied,
-                        modifier = Modifier.fillMaxWidth().padding(top = 18.dp),
-                        height = 60
-                    )
-                }
-            }
-        }
+private fun NothingOpenedPanel(onTryGenerator: () -> Unit) {
+    Column {
+        BigNote(Icons.Filled.SentimentDissatisfied, Palette.Error, stringResource(R.string.pg_step3_none_title), bold = true)
+        BigHint(stringResource(R.string.pg_step3_none_help), Modifier.padding(top = 8.dp))
+        PrimaryButton(
+            text = stringResource(R.string.pg_try_generator),
+            icon = Icons.Filled.AutoAwesome,
+            onClick = onTryGenerator,
+            modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
+            height = 60
+        )
     }
 }
 
@@ -747,19 +654,6 @@ private fun BigNote(icon: ImageVector, tint: Color, text: String, bold: Boolean 
             fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
             color = if (bold) Color.White else Palette.TextSecondary
         )
-    }
-}
-
-/** One fact about the winner: a colored icon and a short sentence. */
-@Composable
-private fun Fact(icon: ImageVector, tint: Color, text: String, modifier: Modifier = Modifier) {
-    Row(
-        modifier.fillMaxWidth().glassInset().padding(horizontal = 14.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(icon, null, tint = tint, modifier = Modifier.size(24.dp))
-        Spacer(Modifier.width(12.dp))
-        Text(text, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
     }
 }
 

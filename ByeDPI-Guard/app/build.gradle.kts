@@ -26,8 +26,8 @@ android {
         minSdk = 21
         //noinspection OldTargetApi
         targetSdk = 35
-        versionCode = 31000
-        versionName = "3.10.0"
+        versionCode = 31001
+        versionName = "3.10.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -106,7 +106,6 @@ dependencies {
     implementation("androidx.core:core-ktx:1.17.0")
     implementation("androidx.appcompat:appcompat:1.7.1")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.9.4")
-    implementation("androidx.preference:preference-ktx:1.2.1")
     implementation("com.google.code.gson:gson:2.14.0")
     // QR codes for sharing a setting (encoding only; scanning is the phone's own camera).
     implementation("com.google.zxing:core:3.5.3")

@@ -15,11 +15,13 @@ import io.github.romanvht.byedpi.data.STOP_ACTION
 import io.github.romanvht.byedpi.receiver.ServiceActionReceiver
 import io.github.romanvht.byedpi.services.ServiceManager
 import io.github.romanvht.byedpi.services.appStatus
-import io.github.romanvht.byedpi.utility.checkIpAndPortInArgs
+import io.github.romanvht.byedpi.ui.strategyFromOutside
+import io.github.romanvht.byedpi.utility.HistoryUtils
+import io.github.romanvht.byedpi.utility.NetworkMemory
 import io.github.romanvht.byedpi.utility.getCmdArgs
+import io.github.romanvht.byedpi.utility.getCmdEnable
 import io.github.romanvht.byedpi.utility.getPreferences
 import io.github.romanvht.byedpi.utility.mode
-import io.github.romanvht.byedpi.utility.shellSplit
 
 class ToggleActivity : Activity() {
 
@@ -118,18 +120,18 @@ class ToggleActivity : Activity() {
     }
 
     private fun updateStrategy(strategy: String?): Boolean {
-        val current = prefs.getCmdArgs()
-        // Any app can start this activity, so it may not move the proxy's address or port
-        // (e.g. --ip 0.0.0.0 would open the proxy to the whole local network).
-        if (strategy != null && shellSplit(strategy).checkIpAndPortInArgs() != Pair(null, null)) {
-            Log.w(TAG, "Ignored a strategy that sets the proxy address or port")
+        if (strategy == null) return false
+        // Any app can start this activity, not only the shortcuts.
+        val accepted = strategyFromOutside(strategy, HistoryUtils(this).getHistory().map { it.text })
+        if (accepted == null) {
+            Log.w(TAG, "Ignored a strategy that does more than bypass")
             return false
         }
-        if (strategy != null && strategy != current) {
-            prefs.edit(commit = true) { putString("byedpi_cmd_args", strategy) }
-            Log.i(TAG, "Strategy updated to: $strategy")
-            return true
-        }
-        return false
+        // Chosen here like in the app, so the app doesn't switch back when it opens.
+        if (prefs.getCmdEnable()) NetworkMemory.remember(this, accepted)
+        if (accepted == prefs.getCmdArgs()) return false
+        prefs.edit(commit = true) { putString("byedpi_cmd_args", accepted) }
+        Log.i(TAG, "Strategy updated to: $accepted")
+        return true
     }
 }

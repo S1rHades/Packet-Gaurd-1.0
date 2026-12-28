@@ -279,9 +279,8 @@ object ServiceManager {
 
     private fun publish(mode: Mode, status: AppStatus, action: String) {
         setStatus(status, mode)
-        val sender = if (mode == Mode.VPN) Sender.VPN else Sender.Proxy
         application?.let {
-            it.sendBroadcast(Intent(action).setPackage(it.packageName).putExtra(SENDER, sender.ordinal))
+            it.sendBroadcast(Intent(action).setPackage(it.packageName))
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) QuickTileService.updateTile()
     }

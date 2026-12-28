@@ -41,13 +41,6 @@ object BenchPresets {
     )
 }
 
-data class RankedStrategy(
-    val rank: Int,
-    val name: String,
-    val result: StrategyResult,
-    val avgLatencyMs: Long?
-)
-
 data class DomainBest(
     val site: String,
     val strategyName: String?,
@@ -63,19 +56,6 @@ fun StrategyResult.avgLatencyMs(): Long? {
     val values = siteResults.mapNotNull { if (it.successCount > 0) it.latencyMs else null }
     return if (values.isEmpty()) null else values.sum() / values.size
 }
-
-/** Best first: most successful requests, then lowest average latency. */
-fun rankStrategies(strategies: List<StrategyResult>, nameOf: (String) -> String): List<RankedStrategy> {
-    val done = strategies.filter { it.isCompleted }
-    val sorted = done.sortedWith(
-        compareByDescending<StrategyResult> { it.successCount }
-            .thenBy { it.avgLatencyMs() ?: Long.MAX_VALUE }
-    )
-    return sorted.mapIndexed { i, r -> RankedStrategy(i + 1, nameOf(r.command), r, r.avgLatencyMs()) }
-}
-
-fun winnerOf(ranked: List<RankedStrategy>): RankedStrategy? =
-    ranked.firstOrNull()?.takeIf { it.result.successCount > 0 }
 
 private fun better(a: SiteResult, b: SiteResult): Boolean =
     a.successCount > b.successCount ||

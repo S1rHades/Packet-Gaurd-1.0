@@ -64,13 +64,6 @@ private fun DrawScope.glow(color: Color, x: Float, y: Float, r: Float) {
     drawCircle(Brush.radialGradient(listOf(color, Color.Transparent), center = center, radius = radius), radius, center)
 }
 
-/** Soft colored light behind a group of glass panels. */
-fun Modifier.ambientGlow(): Modifier = drawBehind {
-    glow(Palette.Glow.copy(alpha = 0.22f), 0.12f, 0.10f, 0.65f)
-    glow(Palette.Sky.copy(alpha = 0.12f), 0.95f, 0.45f, 0.55f)
-    glow(Palette.AccentBlue.copy(alpha = 0.28f), 0.30f, 0.90f, 0.70f)
-}
-
 /** The app's backdrop: navy with fixed glows the screens' glass panels float over. */
 @Composable
 fun GlassBackground(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {

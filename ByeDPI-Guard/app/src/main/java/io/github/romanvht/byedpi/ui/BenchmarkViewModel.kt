@@ -133,12 +133,6 @@ class BenchmarkViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** From a run that opened nothing: switch step 2 to a thorough "Make one just for me". */
-    fun suggestGenerator() {
-        selectMode(BenchMode.Generate)
-        selectPlan(SearchPlan.Thorough)
-    }
-
     fun selectMode(mode: BenchMode) {
         _mode.value = mode
         prefs.edit { putString(PREF_MODE, mode.name) }
