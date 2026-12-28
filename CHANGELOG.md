@@ -11,7 +11,8 @@ The first lines under each version are what the app shows as "What's new", so ke
 - Fixes a crash when opening the app after updating from an older version
 - Safer: other apps can no longer send your traffic somewhere else through Packet Guard
 - Tests are more honest: a page that gets cut off no longer counts as opened
-- "Use switches" stays on, and uses less mobile data while connected
+- "Use switches" now stays on when you reopen the app
+- Uses less mobile data while connected
 
 The rest, in more detail:
 
