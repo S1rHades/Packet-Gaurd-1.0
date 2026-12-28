@@ -40,7 +40,6 @@ object Motion {
     const val SLOW = 420
 
     val bouncy = spring<Float>(dampingRatio = 0.55f, stiffness = Spring.StiffnessMediumLow)
-    val settle = spring<Float>(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessMediumLow)
 }
 
 /** Shrinks slightly while pressed and springs back, like a physical key. */

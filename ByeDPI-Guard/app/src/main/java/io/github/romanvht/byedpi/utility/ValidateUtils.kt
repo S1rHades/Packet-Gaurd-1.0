@@ -36,14 +36,4 @@ internal fun parseNumericIp(ip: String): InetAddress? = when {
     else -> null
 }
 
-fun checkDomain(domain: String): Boolean {
-    if (domain.isEmpty()) return false
-
-    if (domain.length > 253) return false
-    if (domain.startsWith(".") || domain.endsWith(".")) return false
-    if (!domain.contains(".")) return false
-
-    return true
-}
-
 fun checkPort(port: String): Boolean = port.toIntOrNull()?.let { it in 1..65535 } ?: false

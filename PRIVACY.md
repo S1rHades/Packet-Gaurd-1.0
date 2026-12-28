@@ -6,7 +6,7 @@ Packet Guard has no server, no account, no ads and no analytics. The developer c
 
 - **The sites you open.** Your traffic goes straight from your phone to the sites, through the bypass running on the phone. Nothing is relayed through a server of ours.
 - **Your DNS server**, in VPN mode, to look up site addresses. It is 1.1.1.1 (Cloudflare) unless you choose another one, or the system default, under Settings → General.
-- **The sites in your switched-on lists**, during a Benchmark or a command line search, and for the Connect screen's latency check while protection is on (up to three sites, every 20 seconds). If no list is on, the check uses google.com. The sites you pick see these requests, as they would from any browser.
+- **The sites in your switched-on lists**, during a Benchmark or a command line search, and for the Connect screen's latency check while protection is on and the app is open (up to three sites, every 20 seconds). If no list is on, the check uses google.com. The sites you pick see these requests, as they would from any browser.
 - **GitHub** (api.github.com and github.com), to check for a newer release and to download its APK. This happens a few seconds after the app opens and every 6 hours while it stays open. You can switch it off under Settings → About → Updates. GitHub sees your IP address and the app name "PacketGuard-Updater", as any website would.
 
 The app does not encrypt your traffic or hide your IP address from the sites you visit or from your network provider.

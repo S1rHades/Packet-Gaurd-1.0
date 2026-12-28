@@ -1,5 +1,6 @@
 package io.github.romanvht.byedpi.ui
 
+import io.github.romanvht.byedpi.utility.checkIpAndPortInArgs
 import io.github.romanvht.byedpi.utility.shellSplit
 
 /** The ciadpi options the explainer knows, by what they do. */
@@ -57,7 +58,7 @@ private val OPTIONS: Map<String, Opt> = buildMap {
     add('u', "cache-ttl", null); add('L', "auto-mode", null); add('y', "cache-dump", null)
     add('j', "ipset", null); add('V', "pf", null); add('R', "round", null)
     add('k', "ip-opt", null); add('l', "fake-data", null); add('e', "oob-data", null)
-    add('w', "pidfile", null)
+    add('w', "pidfile", null); add('m', "tlsminor", null)
     add('N', "no-domain", null, value = false); add('U', "no-udp", null, value = false)
     add('F', "tfo", null, value = false); add('D', "daemon", null, value = false)
     add('E', "transparent", null, value = false); add('Z', "wait-send", null, value = false)
@@ -114,7 +115,8 @@ fun explainCommand(command: String): List<CmdPart> {
 /** Plumbing options a shared command line may still carry: they only change how a bypass behaves. */
 private val SHAREABLE_PLUMBING = setOf(
     "-Y", "--drop-sack", "-N", "--no-domain", "-U", "--no-udp", "-F", "--tfo", "-g", "--def-ttl",
-    "-R", "--round", "-e", "--oob-data", "-l", "--fake-data", "-u", "--cache-ttl", "-L", "--auto-mode"
+    "-R", "--round", "-e", "--oob-data", "-l", "--fake-data", "-u", "--cache-ttl", "-L", "--auto-mode",
+    "-m", "--tlsminor"
 )
 
 /** Options whose value may be a file path on the phone; shared lines may only give them inline (`:…`). */
@@ -144,7 +146,22 @@ fun shareableCommand(command: String): Boolean {
         if (opt.takesValue) {
             val value = attached ?: tokens.getOrNull(i)?.also { i++ } ?: return false
             if (name in INLINE_ONLY && !value.startsWith(":")) return false
+        } else if (tok != name) {
+            return false // the engine reads what follows a flag as more options: -NC… is -N -C…
         }
     }
     return techniques > 0
+}
+
+/**
+ * The strategy to use when another app asks for [requested] (any app can), or null to refuse it.
+ * [saved] are the command lines the person has saved.
+ */
+fun strategyFromOutside(requested: String, saved: List<String>): String? {
+    // It may not move the proxy's address or port (e.g. --ip 0.0.0.0 would open the proxy to
+    // the whole local network).
+    if (shellSplit(requested).checkIpAndPortInArgs() != Pair(null, null)) return null
+    if (requested in saved) return requested
+    // Checked as it will be stored, so the two can't differ.
+    return normalizeCommand(requested).takeIf(::shareableCommand)
 }

@@ -12,7 +12,6 @@ import android.os.IBinder
 import android.util.AtomicFile
 import android.util.Log
 import android.widget.Toast
-import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import com.google.gson.Gson
@@ -348,7 +347,6 @@ class TestService : Service() {
                         requestsCount = settings.requestsCount,
                         requestTimeout = settings.requestTimeout,
                         concurrentRequests = settings.requestLimit,
-                        fullLog = true,
                         onSiteProbed = { probe ->
                             withContext(Dispatchers.Main.immediate) {
                                 strategy.currentProgress += probe.totalCount
@@ -379,7 +377,7 @@ class TestService : Service() {
             currentCoroutineContext().ensureActive()
             if (state.value.isStopping) throw CancellationException("Proxy test stopped")
             Log.e(TAG, "Proxy test engine failed", e)
-            Toast.makeText(this, getString(R.string.failed_to_start, Sender.Proxy.name), Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.failed_to_start, Mode.Proxy.name), Toast.LENGTH_SHORT).show()
             false
         }
     }

@@ -77,8 +77,8 @@ class BenchDecisionTest {
 
     @Test
     fun siteGroupsPickTheirOwnBestAndCombineWhenThatOpensMore() {
-        val yt = ListStat("youtube", "YouTube", 8, 8, 90, "tls", 8)
-        val dc = ListStat("discord", "Discord", 4, 4, 120, "fake", 4)
+        val yt = ListStat("youtube", "YouTube", 8, 8, 90)
+        val dc = ListStat("discord", "Discord", 4, 4, 120)
         val tls = p("tls", 9, 100, 90, byList = mapOf("youtube" to 8, "discord" to 1))
         val fake = p("fake", 6, 90, 150, byList = mapOf("youtube" to 2, "discord" to 4))
         val lists = listOf(
@@ -107,7 +107,7 @@ class BenchDecisionTest {
 
     @Test
     fun noCombinationWhenALineAlreadyUsesGroups() {
-        val dc = ListStat("discord", "Discord", 4, 4, 120, "fake", 4)
+        val dc = ListStat("discord", "Discord", 4, 4, 120)
         val rec = ProfileStat("rec", "-o1 -At,s -d1", 9, 12, 100, 90, mapOf("discord" to 1))
         val fake = p("fake", 5, 90, 150, byList = mapOf("discord" to 4))
         val lists = listOf(ListItemUi("discord", "Discord", listOf("discord.com"), true, true))

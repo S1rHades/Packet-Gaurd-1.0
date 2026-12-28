@@ -2,13 +2,13 @@ package io.github.romanvht.byedpi.utility
 
 import android.content.Context
 import android.content.SharedPreferences
-import androidx.preference.PreferenceManager
 import io.github.romanvht.byedpi.data.Mode
 
 private const val DEFAULT_CMD_ARGS = "-o1 -a1 -r-5+se"
 
+/** Android's default preferences file: under any other name people would lose their settings. */
 fun Context.getPreferences(): SharedPreferences =
-    PreferenceManager.getDefaultSharedPreferences(this)
+    getSharedPreferences("${packageName}_preferences", Context.MODE_PRIVATE)
 
 fun SharedPreferences.getIntStringNotNull(key: String, defValue: Int): Int =
     getString(key, defValue.toString())?.toIntOrNull() ?: defValue

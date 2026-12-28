@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.padding
 import androidx.core.content.edit
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.romanvht.byedpi.data.Mode
@@ -149,6 +150,11 @@ fun AppRoot(requestedTab: Tab? = null, onTabRequestHandled: () -> Unit = {}) {
         connectVm.syncFromService()
         connectVm.refreshProfile()
         onPauseOrDispose { }
+    }
+
+    LifecycleStartEffect(Unit) {
+        connectVm.setVisible(true)
+        onStopOrDispose { connectVm.setVisible(false) }
     }
 
     val vpnPermission = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->

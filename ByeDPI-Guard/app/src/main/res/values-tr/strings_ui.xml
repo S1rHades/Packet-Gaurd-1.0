@@ -236,28 +236,20 @@
     <string name="pg_domains_or_links">Alan adları veya bağlantılar</string>
     <string name="pg_list_help">Bağlantıları veya alan adlarını yapıştırın: her satıra bir tane ya da virgülle ayırarak. Yalnızca alan adı tutulur.</string>
     <string name="pg_import_file">Dosyadan içe aktar</string>
-    <string name="pg_dash_metric_latency">Gecikme</string>
-    <string name="pg_dash_metric_reach">Erişim</string>
-    <string name="pg_dash_metric_success">Başarı</string>
     <string name="pg_bench_simple_title">En iyi ayarı bul</string>
     <string name="pg_bench_simple_subtitle">Packet Guard farklı profilleri dener ve sitelerinizi en iyi açanı seçer.</string>
     <string name="pg_step1_hint">Açmak veya kapatmak için bir kutuya dokunun.</string>
     <string name="pg_step1_empty">Henüz site listesi yok. Gelişmiş seçenekler’den ekleyebilirsiniz.</string>
     <string name="pg_step2_pause">Test sürerken koruma duraklatılır. Bitince yeniden açın.</string>
-    <string name="pg_step2_keep_open">Test bitene kadar uygulamayı açık tutun.</string>
     <string name="pg_step2_start">Testi başlat</string>
     <string name="pg_step2_trying">%2$d profilden %1$d. deneniyor</string>
-    <string name="pg_step3_idle">Test bittikten sonra sonuç burada görünecek.</string>
     <string name="pg_step3_best_so_far">Şimdilik en iyisi</string>
-    <string name="pg_step3_best">En iyi profil</string>
     <string name="pg_step3_none_title">Bu sefer hiçbiri çalışmadı</string>
     <string name="pg_step3_none_help">Hazır profillerin hiçbiri sitelerinizi açmadı. Packet Guard bunun yerine bağlantınıza özel bir komut satırı oluşturabilir.</string>
-    <string name="pg_step3_opens">%2$d sitenin %1$d tanesini açıyor</string>
     <string name="pg_step3_speed">Hız: %1$s</string>
     <string name="pg_speed_fast">Hızlı</string>
     <string name="pg_speed_ok">Orta</string>
     <string name="pg_speed_slow">Yavaş</string>
-    <string name="pg_step3_use">Bu profili kullan</string>
     <string name="pg_step3_in_use">Kullanımda</string>
     <string name="pg_step3_wait">Testin bitmesini bekleyin</string>
     <string name="pg_adv_title">Gelişmiş seçenekler</string>
@@ -272,7 +264,6 @@
     <string name="pg_gen_round">Tur %1$d / %2$d</string>
     <string name="pg_gen_verifying">En iyiler yeniden kontrol ediliyor…</string>
     <string name="pg_gen_failed">Arama bitmeden durdu. Lütfen tekrar deneyin.</string>
-    <string name="pg_gen_best_so_far_opens">Şimdilik en iyisi %2$d engelli sitenin %1$d tanesini açıyor</string>
     <string name="pg_gen_idle">Arama bitince komut satırınız burada görünecek.</string>
     <string name="pg_gen_nothing_blocked">İyi haber: şu anda sitelerinizin hiçbiri engelli değil, atlatmaya gerek yok.</string>
     <string name="pg_gen_none_help">Komut satırlarının hiçbiri engelli sitelerinizi açmadı. Daha uzun bir arama bazen bir tane bulur. Bulamazsa sağlayıcınız bu siteleri adresle engelliyor olabilir; Packet Guard bunu aşamaz.</string>
@@ -457,7 +448,6 @@
     <string name="pg_import_invalid">Bu bir Packet Guard ayarı değil ya da paylaşılan bir ayarın değiştiremeyeceği seçenekler içeriyor.</string>
     <string name="pg_import_paste">Paylaşılan ayar ekle</string>
     <string name="pg_import_paste_label">Bağlantı veya mesaj</string>
-    <string name="pg_gen_opens_blocked">Atlatma olmadan engellenen %2$d sitenin %1$d tanesi dahil</string>
     <string name="pg_gen_compare_title">Tüm sitelerinizde karşılaştırma</string>
     <string name="pg_gen_compare_help">Aynı çalıştırmada aynı sitelerde birlikte test edildi, bu yüzden puanlar doğrudan karşılaştırılabilir. Puana göre sıralı.</string>
     <string name="pg_src_new">Yeni</string>
@@ -551,10 +541,6 @@
     <plurals name="pg_gen_tried">
         <item quantity="one">%d denendi</item>
         <item quantity="other">%d denendi</item>
-    </plurals>
-    <plurals name="pg_gen_finished">
-        <item quantity="one">Bitti · %d komut satırı denendi</item>
-        <item quantity="other">Bitti · %d komut satırı denendi</item>
     </plurals>
     <plurals name="pg_time_left">
         <item quantity="one">Yaklaşık %d dakika kaldı</item>

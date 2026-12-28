@@ -26,4 +26,16 @@ class NetworkMemoryTest {
         assertNotEquals(home, cell)
         assertNull(NetworkMemory.keyOf("wifi", listOf(" ", "")))
     }
+
+    @Test
+    fun arrivingAtANetworkSwitchesToItsStrategy() {
+        assertEquals("-d1", NetworkMemory.switchTo(cmdEnabled = true, current = "-s1", saved = "-d1"))
+        assertNull(NetworkMemory.switchTo(cmdEnabled = true, current = "-d1 ", saved = "-d1"))
+        assertNull(NetworkMemory.switchTo(cmdEnabled = true, current = "-s1", saved = null))
+    }
+
+    @Test
+    fun choosingTheSwitchesIsNotUndoneByASavedStrategy() {
+        assertNull(NetworkMemory.switchTo(cmdEnabled = false, current = "-s1", saved = "-d1"))
+    }
 }

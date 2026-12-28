@@ -40,6 +40,7 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -55,6 +56,9 @@ sealed interface ConnectionState {
 data class LiveMetrics(val latencyMs: Long? = null, val successRate: Int? = null)
 
 data class ActiveProfile(val name: String, val args: String, val modeLabel: String)
+
+/** How much of a page the live check reads: past where blocking cuts it off, but light on mobile data. */
+private const val HEALTH_MAX_BYTES = 64L * 1024
 
 /**
  * Front-end state for the Connect tab. All real work is done by upstream's ServiceManager;
@@ -113,13 +117,20 @@ class ConnectViewModel(app: Application) : AndroidViewModel(app) {
             lastNetwork = key
             if (TestService.isRunning || CommandGenerator.isRunning) return@launch
             val prefs = appCtx.getPreferences()
-            val saved = NetworkMemory.saved(appCtx, key) ?: return@launch
-            if (prefs.getCmdEnable() && prefs.getCmdArgs().trim() == saved.trim()) return@launch
+            val saved = NetworkMemory.switchTo(prefs.getCmdEnable(), prefs.getCmdArgs(), NetworkMemory.saved(appCtx, key))
+                ?: return@launch
             withContext(Dispatchers.IO) {
                 StrategyApplier.apply(appCtx, saved, null, why = appCtx.getString(R.string.pg_net_switched))
             }
             refreshProfile()
         }
+    }
+
+    private val visible = MutableStateFlow(false)
+
+    /** Whether the app is on screen: the live checks pause while it isn't. */
+    fun setVisible(onScreen: Boolean) {
+        visible.value = onScreen
     }
 
     private val _refreshing = MutableStateFlow(false)
@@ -264,6 +275,7 @@ class ConnectViewModel(app: Application) : AndroidViewModel(app) {
             withContext(Dispatchers.IO) { runCatching { DomainListUtils.syncLists(appCtx) } }
             delay(1_500) // let the proxy settle
             while (isActive) {
+                visible.first { it } // nobody sees the numbers while the app is in the background
                 probeOnce()
                 delay(20_000)
             }
@@ -297,7 +309,7 @@ class ConnectViewModel(app: Application) : AndroidViewModel(app) {
                 requestsCount = 1,
                 requestTimeout = 4,
                 concurrentRequests = sites.size,
-                fullLog = true,
+                maxBytes = HEALTH_MAX_BYTES,
                 onSiteProbed = { p ->
                     synchronized(results) {
                         results.add(if (p.successCount > 0) p.avgLatencyMs ?: 0L else null)

@@ -46,7 +46,7 @@ The first time you open it, three short screens explain what Packet Guard does, 
 
 ### Connect
 
-Tap the shield to turn protection on or off. The card below says whether it's running, the mode (the whole phone through Android's VPN, or a local proxy for chosen apps), which profile is in use, and a live latency and success rate, checked every 20 seconds while you're connected. Pull down to check again straight away.
+Tap the shield to turn protection on or off. The card below says whether it's running, the mode (the whole phone through Android's VPN, or a local proxy for chosen apps), which profile is in use, and a live latency and success rate, checked every 20 seconds while you're connected and the app is open. Pull down to check again straight away.
 
 **Share a setting.** In **Settings → Strategy**, a saved strategy's menu has **Share**: a QR code to scan with another phone's camera, or a link to send. Opening it shows what the setting does before you add it. The command line is in the link itself, with no server, and a shared line can only carry bypass options.
 
@@ -144,7 +144,7 @@ Packet Guard has no server of its own and collects nothing. It connects to:
 
 - the sites you open, directly, through the bypass on your phone;
 - your DNS server, to look up sites' addresses in VPN mode (1.1.1.1 unless you pick another under **Settings → General**);
-- the sites in your switched-on lists, during a Benchmark and for the Connect screen's latency check (up to three of them every 20 seconds while connected);
+- the sites in your switched-on lists, during a Benchmark and for the Connect screen's latency check (up to three of them every 20 seconds while connected with the app open);
 - GitHub, to check for updates (switch off under **Settings → About → Updates**).
 
 The full [privacy policy](PRIVACY.md) also covers what's stored on the phone and why each permission is needed.

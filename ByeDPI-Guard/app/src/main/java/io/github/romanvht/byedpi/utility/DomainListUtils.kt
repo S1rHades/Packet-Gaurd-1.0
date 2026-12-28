@@ -6,6 +6,7 @@ import com.google.gson.reflect.TypeToken
 import android.util.AtomicFile
 import io.github.romanvht.byedpi.data.DomainList
 import java.io.File
+import java.io.IOException
 
 /**
  * The site lists, kept in one JSON file. Every public function is @Synchronized for its
@@ -146,42 +147,23 @@ object DomainListUtils {
 
     @Synchronized
     fun addList(context: Context, name: String, domains: List<String>): Boolean {
-        val lists = getAllLists(context).toMutableList()
-        val id = name.lowercase().replace(" ", "_")
-
-        val existing = lists.find { it.id == id }
-
-        if (existing != null) {
-            if (existing.isBuiltIn && existing.isDeleted) {
-                val index = lists.indexOf(existing)
-
-                lists[index] = existing.copy(
-                    name = name,
-                    domains = domains,
-                    isDeleted = false,
-                    isModified = true,
-                    isActive = true
-                )
-
-                saveLists(context, lists)
-                return true
-            }
-
-            return false
-        }
-
-        lists.add(
-            DomainList(
-                id = id,
-                name = name,
-                domains = domains,
-                isActive = true,
-                isBuiltIn = false
-            )
-        )
-
-        saveLists(context, lists)
+        saveLists(context, withNewList(readLists(context), name, domains) ?: return false)
         return true
+    }
+
+    /**
+     * The [stored] lists with a new one added, or null when there already is one by that name.
+     * Throws when they couldn't be read (null): saving would replace them all with the new one.
+     */
+    internal fun withNewList(stored: List<DomainList>?, name: String, domains: List<String>): List<DomainList>? {
+        val lists = stored ?: throw IOException("The saved lists can't be read")
+        val id = name.lowercase().replace(" ", "_")
+        val existing = lists.find { it.id == id }
+            ?: return lists + DomainList(id = id, name = name, domains = domains, isActive = true, isBuiltIn = false)
+        if (!existing.isBuiltIn || !existing.isDeleted) return null
+        // A deleted built-in list comes back with the new content.
+        val restored = existing.copy(name = name, domains = domains, isDeleted = false, isModified = true, isActive = true)
+        return lists.map { if (it === existing) restored else it }
     }
 
     @Synchronized

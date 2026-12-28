@@ -13,7 +13,6 @@ import com.google.gson.Gson
 import io.github.romanvht.byedpi.BuildConfig
 import io.github.romanvht.byedpi.R
 import io.github.romanvht.byedpi.data.AppSettings
-import java.io.File
 
 object SettingsUtils {
     private const val TAG = "SettingsUtils"
@@ -86,14 +85,6 @@ object SettingsUtils {
         }
     }
 
-    fun exportSettings(context: Context, file: File, sections: Set<Section>) {
-        try {
-            file.writeText(settingsJson(context, sections))
-        } catch (e: Exception) {
-            exportFailed(context, e)
-        }
-    }
-
     fun readSettings(context: Context, uri: Uri): AppSettings? {
         return try {
             val json = context.contentResolver.openInputStream(uri)?.use { inputStream ->
@@ -101,15 +92,6 @@ object SettingsUtils {
             } ?: return null
 
             parseSettings(context, json)
-        } catch (e: Exception) {
-            importFailed(context, e)
-            null
-        }
-    }
-
-    fun readSettings(context: Context, file: File): AppSettings? {
-        return try {
-            parseSettings(context, file.readText())
         } catch (e: Exception) {
             importFailed(context, e)
             null

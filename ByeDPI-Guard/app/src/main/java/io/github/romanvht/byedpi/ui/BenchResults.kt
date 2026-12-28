@@ -37,7 +37,6 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Hub
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -126,12 +125,6 @@ private fun reliabilityText(r: Reliability) = stringResource(
         Reliability.Sometimes -> R.string.pg_rel_sometimes
     }
 )
-
-private fun reliabilityTint(r: Reliability) = when (r) {
-    Reliability.Always -> Palette.Success
-    Reliability.Mostly -> Palette.Warning
-    Reliability.Sometimes -> Palette.Error
-}
 
 internal fun speedTint(s: Speed) = when (s) {
     Speed.Fast -> Palette.Success
@@ -490,22 +483,9 @@ fun AllResultsCard(d: Decision, applied: String?, canApply: Boolean, onApply: (C
 
 /**
  * The generator's line next to the best line of the same Benchmark run: both ran together on the
- * same sites and are scored the same way, so the two numbers compare directly.
- * [made] is null when the generator's line opened none of the sites in this run.
+ * same sites and are scored the same way, so the two numbers compare directly. Says so when the
+ * generator's line opened none of the sites in this run.
  */
-@Composable
-fun MadeVsBestCard(
-    d: Decision,
-    madeCommand: String,
-    applied: String?,
-    canApply: Boolean,
-    onApply: (Choice) -> Unit,
-    modifier: Modifier = Modifier
-) {
-    AppCard(modifier) { MadeVsBestSection(d, madeCommand, applied, canApply, onApply) }
-}
-
-/** The same comparison as [MadeVsBestCard], without its card, for inside "Other options". */
 @Composable
 fun MadeVsBestSection(
     d: Decision,

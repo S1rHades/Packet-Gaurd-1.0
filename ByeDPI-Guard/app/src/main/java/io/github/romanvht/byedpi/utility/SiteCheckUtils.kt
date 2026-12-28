@@ -10,6 +10,7 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import java.io.IOException
+import java.io.InputStream
 import java.net.HttpURLConnection
 import java.net.InetSocketAddress
 import java.net.Proxy
@@ -24,6 +25,40 @@ data class SiteProbe(
     val httpCode: Int?
 )
 
+/** How much of a page a test reads: blocking cuts a page off long before this. */
+private const val MAX_BODY_BYTES = 1024L * 1024
+
+/** A whole request may take this many times its timeout, which by itself only limits each read. */
+private const val BODY_TIMEOUTS = 4
+
+/**
+ * Reads a response's body, at most [maxBytes] of it, and says whether it arrived: a page that ends
+ * early, breaks off or is still coming at [deadlineNanos] did not.
+ */
+internal suspend fun bodyArrived(
+    body: InputStream?,
+    declaredLength: Long,
+    maxBytes: Long,
+    deadlineNanos: Long,
+    nanoTime: () -> Long = System::nanoTime
+): Boolean {
+    val expected = if (declaredLength > 0) minOf(declaredLength, maxBytes) else maxBytes
+    var read = 0L
+    try {
+        val buffer = ByteArray(8192)
+        while (body != null && read < expected) {
+            coroutineContext.ensureActive()
+            if (nanoTime() - deadlineNanos > 0) return false
+            val count = body.read(buffer, 0, minOf(expected - read, buffer.size.toLong()).toInt())
+            if (count == -1) break
+            read += count
+        }
+    } catch (_: IOException) {
+        return false
+    }
+    return declaredLength <= 0L || read >= expected
+}
+
 class SiteCheckUtils(
     private val proxyIp: String,
     private val proxyPort: Int
@@ -33,24 +68,18 @@ class SiteCheckUtils(
         sites: List<String>,
         requestsCount: Int,
         requestTimeout: Long,
-        concurrentRequests: Int = 20,
-        fullLog: Boolean,
-        onSiteChecked: (suspend (String, Int, Int) -> Unit)? = null,
-        onSiteProbed: (suspend (SiteProbe) -> Unit)? = null
-    ): List<Pair<String, Int>> {
+        concurrentRequests: Int,
+        maxBytes: Long = MAX_BODY_BYTES,
+        onSiteProbed: suspend (SiteProbe) -> Unit
+    ) {
         val semaphore = Semaphore(concurrentRequests)
-        return withContext(Dispatchers.IO) {
+        withContext(Dispatchers.IO) {
             sites.map { site ->
                 async {
                     semaphore.withPermit {
-                        val probe = checkSiteAccess(site, requestsCount, requestTimeout)
-                        val successCount = probe.successCount
+                        val probe = checkSiteAccess(site, requestsCount, requestTimeout, maxBytes)
                         coroutineContext.ensureActive()
-                        if (fullLog) {
-                            onSiteChecked?.invoke(site, successCount, requestsCount)
-                            onSiteProbed?.invoke(probe.copy(totalCount = requestsCount))
-                        }
-                        site to successCount
+                        onSiteProbed(probe)
                     }
                 }
             }.awaitAll()
@@ -60,7 +89,8 @@ class SiteCheckUtils(
     private suspend fun checkSiteAccess(
         site: String,
         requestsCount: Int,
-        timeout: Long
+        timeout: Long,
+        maxBytes: Long
     ): SiteProbe = withContext(Dispatchers.IO) {
         var responseCount = 0
         var latencySum = 0L
@@ -99,35 +129,15 @@ class SiteCheckUtils(
                     connection.contentLength.toLong()
                 }
 
-                var actualLength = 0L
-                try {
-                    val inputStream = if (responseCode in 200..299) connection.inputStream else connection.errorStream
-                    if (inputStream != null) {
-                        val buffer = ByteArray(8192)
-                        var bytesRead: Int
+                val body = if (responseCode in 200..299) connection.inputStream else connection.errorStream
 
-                        val limit = if (declaredLength > 0) declaredLength else 1024L * 1024
-
-                        while (actualLength < limit) {
-                            coroutineContext.ensureActive()
-                            val remaining = limit - actualLength
-                            val toRead = if (remaining > buffer.size) buffer.size else remaining.toInt()
-                            bytesRead = inputStream.read(buffer, 0, toRead)
-                            if (bytesRead == -1) break
-                            actualLength += bytesRead
-                        }
-                    }
-                } catch (_: IOException) {
-                    // Stream reading failed
-                }
-
-                if (declaredLength <= 0L || actualLength >= declaredLength) {
-                    Log.i("SiteChecker", "Response for $site: $responseCode, Declared: $declaredLength, Actual: $actualLength")
+                if (bodyArrived(body, declaredLength, maxBytes, startedAt + BODY_TIMEOUTS * timeout * 1_000_000_000)) {
+                    Log.i("SiteChecker", "Response for $site: $responseCode, Declared: $declaredLength")
                     responseCount++
                     latencySum += latencyMs
                     lastCode = responseCode
                 } else {
-                    Log.w("SiteChecker", "Block detected for $site, Declared: $declaredLength, Actual: $actualLength")
+                    Log.w("SiteChecker", "Block detected for $site, Declared: $declaredLength")
                 }
 
             } catch (e: CancellationException) {
